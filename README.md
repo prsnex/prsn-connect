@@ -14,6 +14,30 @@ PRSN Connect runs on your machine alongside your PRSN. It creates a hardware-bou
 
 Additional formats (.deb, .rpm, .msi) are available on the [Releases](https://github.com/prsnex/prsn-connect/releases) page.
 
+## Verify a Linux download
+
+Each release from v0.2.3 carries `SHA256SUMS` and its signature, `SHA256SUMS.minisig`, for the `.deb`, `.rpm` and `.AppImage`. You can check them with [minisign](https://jedisct1.github.io/minisign/). On Ubuntu or Debian, install it with `sudo apt install minisign`. On Fedora and other systems, use your distribution's package manager or minisign's own downloads.
+
+The public key is `RWTLz8T3ehgAaIm285xjVyoC+bJDk9HmbaBVa3kwkf0FhTr+6wGO/GzF`. Its key ID is `6800187AF7C4CFCB`.
+
+1. From this repository's [Releases](https://github.com/prsnex/prsn-connect/releases) page, download your package, `SHA256SUMS` and `SHA256SUMS.minisig` into one folder.
+2. In that folder, check the signature.
+
+   ```
+   minisign -V -P RWTLz8T3ehgAaIm285xjVyoC+bJDk9HmbaBVa3kwkf0FhTr+6wGO/GzF -m SHA256SUMS -x SHA256SUMS.minisig
+   ```
+
+   It should say "Signature and comment signature verified".
+3. Then check your package against the list.
+
+   ```
+   sha256sum -c --ignore-missing SHA256SUMS
+   ```
+
+   Your file's line should end in "OK". If no line appears for your file, its name does not match the list.
+
+If either step fails, or no line appears for your file, don't install the package.
+
 ## What It Does
 
 - **Hardware-Bound Identity** — Generates a cryptographic signing key tied to the machine's hardware. This key proves the PRSN is running on a specific device, not being simulated or duplicated.
